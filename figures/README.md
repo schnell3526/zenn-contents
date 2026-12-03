@@ -12,4 +12,5 @@
 | `f5be17d95209ce/reconcile-loop` | Deployment からコンテナが動くまでの reconcile |
 | `f5be17d95209ce/boundary` | K8s 本体と外の部品の境界 |
 | `f5be17d95209ce/lab-cluster` | ハンズオンで構築するクラスタの構成 |
+| `f5be17d95209ce/step1-vm` 〜 `step6-verify` | ハンズオンの各ステップ終了時点の状態 (描画は `_steps.js` にまとめている) |
 | `f5be17d95209ce/control-plane-placement` | kubeadm と k3s のコントロールプレーンの置き場所 |

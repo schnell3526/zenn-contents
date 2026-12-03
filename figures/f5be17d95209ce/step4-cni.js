@@ -1,0 +1,3 @@
+// size: 900x690
+// ハンズオン STEP 4 終了時点の状態 (描画は _steps.js)
+Steps.define(4);

@@ -44,6 +44,7 @@ for name in "${names[@]}"; do
 <body>
 <script src="$ROUGH_URL"></script>
 <script src="file://$PWD/_lib.js"></script>
+<script src="file://$PWD/_steps.js"></script>
 <script src="file://$PWD/$name.js"></script>
 </body>
 HTML
