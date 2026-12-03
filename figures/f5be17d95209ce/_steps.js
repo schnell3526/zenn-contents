@@ -67,9 +67,9 @@
       d.group(x + 6, 390, w - 12, 0.5, "", "muted", true);
       d.text(x + 12, 407, "Pod ではないもの", { anchor: "start", size: 11, color: C.muted });
       var ix = x + 10, iw = w - 20;
-      if (n === 2) waiting(ix, 416, iw, 46, "kubelet", "設定が無く再起動を繰り返す");
-      else if (n >= 3 && n < joinedAt) waiting(ix, 416, iw, 46, "kubelet", "join 待ち (再起動を繰り返す)");
-      else if (n >= 3) item(ix, 416, iw, 46, "kubelet", "起動して Pod を管理", joinedAt);
+      // kubelet の起動の条件は設定があること。init と join はどちらも設定を渡す手段
+      if (n >= 2 && n < joinedAt) waiting(ix, 416, iw, 46, "kubelet", "設定が無く再起動を繰り返す");
+      else if (n >= joinedAt) item(ix, 416, iw, 46, "kubelet", (cp ? "init" : "join") + " で設定を得て起動", joinedAt);
       item(ix, 468, iw, 40, "containerd", "", 2);
 
       if (cp) {
@@ -98,7 +98,7 @@
 
     var notes = [
       ["VM 同士は user-v2 ネットワークで通信できる", "K8s の部品はまだ何も入っていない"],
-      ["3 台に同じ prep.sh を実行する", "kubelet の再起動の繰り返しは、この時点では正常"],
+      ["3 台に同じ prep.sh を実行する", "kubelet は kubeadm init / join が設定を作るまで再起動を繰り返す (正常)"],
       ["配置待ち: CoreDNS ×2 (Pending)", "CNI が無いので、lima-cp1 は NotReady のまま"],
       ["Flannel (DaemonSet) が入り、lima-cp1 が Ready になる", "配置待ちだった CoreDNS が Running になる"],
       ["DaemonSet の kube-proxy と Flannel は、参加したノードにも自動で配置される", "ノード間の Pod 通信は Flannel の VXLAN が担う"],
